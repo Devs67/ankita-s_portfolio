@@ -309,6 +309,7 @@ const seatbelt = (x, y, s = 1) =>
 const guava = (x, y) => `<circle cx="${x}" cy="${y}" r="7" fill="${GUAVA}" ${S2}/><path d="M${x} ${y - 7} q4 -5 8 -3" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`;
 const fruitBox = (x, y, rot = 0) =>
   g(x, y, `<rect x="-22" y="-10" width="44" height="12" rx="4" fill="${WHITE}" ${S2}/>` + guava(-10, -12) + guava(2, -14) + guava(13, -11), { rot });
+const murukku = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="#e2a95b" ${S2}/><path d="M${x} ${y} m0 -1.5 a1.5 1.5 0 1 1 -1.5 1.5 a3.5 3.5 0 0 1 3.5 -3.5 a5 5 0 0 1 5 5" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>`;
 const snack = (x, y) => `<rect x="${x - 9}" y="${y - 6}" width="18" height="12" rx="3" fill="${BUTTER}" ${S2}/><circle cx="${x - 3}" cy="${y}" r="1.3" fill="${WOOD2}"/><circle cx="${x + 3}" cy="${y - 2}" r="1.3" fill="${WOOD2}"/>`;
 const cards = (x, y) =>
   [-14, 0, 14].map((r, i) => g(x + (i - 1) * 9, y, `<rect x="-8" y="-12" width="16" height="22" rx="2" fill="${WHITE}" ${S2}/><circle cx="0" cy="-1" r="3.5" fill="${i === 1 ? RED : SEAT}"/>`, { rot: r })).join('');
@@ -570,8 +571,8 @@ const INCIDENTS = [
         'Snack time. Her snack is fruit, which she doesn’t like.', [say('Time to eat your snack!', 96, 14, 200, 296, 74)]),
       panel([cafeteria(), kid(90, 196, { ...P1, mood: 'surprised' }), kid(186, 196, { ...STU_T, arms: 'folded', mood: 'cross' }), desk(30, 300, 160), snack(90, 154), fruitBox(236, 158, 10)],
         'Folds her arms and refuses to eat.', [say('I will not eat.', 180, 40, 140, 196, 112, true)]),
-      panel([cafeteria(), kid(64, 214, { ...P1, arms: 'hold', mood: 'happy' }), snack(64, 176), kid(168, 214, { ...STU_T, arms: 'hold', mood: 'happy' }), guava(168, 178), adult(282, 222, { ...THERAPIST, pose: 'crouch', arms: 'reach', flip: true, mood: 'happy' })],
-        'A bite of a friend’s snack first, then the guava. She eats it.', [say('Good job!', 236, 20, 100, 276, 98)], [word('munch', 146, 70, 17)]),
+      panel([cafeteria(), kid(64, 214, { ...P1, arms: 'hold', mood: 'happy' }), snack(64, 176), kid(168, 214, { ...STU_T, arms: 'hold', mood: 'happy' }), guava(160, 178), murukku(177, 177), adult(282, 222, { ...THERAPIST, pose: 'crouch', arms: 'reach', flip: true, mood: 'happy' })],
+        'With a crunchy murukku alongside, she chews and eats the guava too.', [say('Good job!', 236, 20, 100, 276, 98)], [word('munch', 146, 70, 17)]),
     ],
   },
 ];

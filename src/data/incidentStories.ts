@@ -797,7 +797,7 @@ export const INCIDENT_STORIES: Record<string, IncidentStory> = {
       },
       {
         "file": "incidents/abc-206-c.svg",
-        "caption": "A bite of a friend’s snack first, then the guava. She eats it.",
+        "caption": "With a crunchy murukku alongside, she chews and eats the guava too.",
         "says": [
           {
             "text": "Good job!",
