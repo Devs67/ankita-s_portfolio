@@ -281,6 +281,66 @@ const bubble = (x, y, w, tx, ty) =>
   `<path d="M${x + w / 2 - 9} ${y + 30} L${tx} ${ty} L${x + w / 2 + 9} ${y + 32} Z" fill="${WHITE}" ${S}/>` +
   `<rect x="${x}" y="${y}" width="${w}" height="34" rx="17" fill="${WHITE}" ${S}/>` +
   `<path d="M${x + w / 2 - 11} ${y + 31} L${x + w / 2 + 11} ${y + 31}" stroke="${WHITE}" stroke-width="4"/>`;
+
+/* ---------- props and places for the real-incident stories ---------- */
+const GUAVA = '#b9dd8a';
+const therapyRoom = () =>
+  wall() + pane(256, 24, 84, 56) +
+  `<rect x="20" y="92" width="120" height="8" rx="3" fill="${WOOD}" ${S}/>` + blocks(30, 92) +
+  `<circle cx="96" cy="82" r="10" fill="${BLUSH}" ${S2}/><path d="M86 82 h20" stroke="${INK}" stroke-width="1.6"/>` + book(124, 81, 0, MINT) +
+  floor('#e3eee8');
+const trampoline = (x, w, top = 176) =>
+  `<path d="M${x + 16} ${top + 4} L${x + 8} 200 M${x + w - 16} ${top + 4} L${x + w - 8} 200 M${x + w / 2} ${top + 10} L${x + w / 2} 200" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>` +
+  `<ellipse cx="${x + w / 2}" cy="${top}" rx="${w / 2}" ry="13" fill="${TAPE}" ${S}/><ellipse cx="${x + w / 2}" cy="${top}" rx="${w / 2 - 12}" ry="7" fill="${INK}"/>`;
+const idCard = (x, y, rot = 0) =>
+  g(x, y, `<path d="M-6 -20 L0 -9 L6 -20" fill="none" stroke="${RED}" stroke-width="2" stroke-linecap="round"/><rect x="-8" y="-9" width="16" height="20" rx="2" fill="${WHITE}" ${S2}/><circle cx="0" cy="-2" r="3" fill="${SKY}"/><path d="M-4 5 h8" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`, { rot });
+const teddy = (x, y) =>
+  g(x, y, `<circle cx="-9" cy="-31" r="5" fill="${WOOD}" ${S2}/><circle cx="9" cy="-31" r="5" fill="${WOOD}" ${S2}/><ellipse cx="0" cy="-8" rx="13" ry="11" fill="${WOOD}" ${S2}/><circle cx="0" cy="-25" r="10" fill="${WOOD}" ${S2}/>` +
+    `<circle cx="-3.5" cy="-27" r="1.4" fill="${INK}"/><circle cx="3.5" cy="-27" r="1.4" fill="${INK}"/><ellipse cx="0" cy="-21" rx="3.5" ry="2.5" fill="${WOOD2}"/>`);
+const drops = (x, y) => {
+  let d = '';
+  for (const [dx, dy] of [[0, 0], [12, 4], [-11, 5]]) d += `<path d="M${x + dx} ${y + dy - 7} Q${x + dx + 4} ${y + dy - 1} ${x + dx} ${y + dy} Q${x + dx - 4} ${y + dy - 1} ${x + dx} ${y + dy - 7} Z" fill="${WATER}" ${S2}/>`;
+  return d;
+};
+// A seatbelt across a child sitting with feet at (x, y), drawn at scale s
+const seatbelt = (x, y, s = 1) =>
+  `<path d="M${r1(x - 13 * s)} ${r1(y - 62 * s)} L${r1(x + 15 * s)} ${r1(y - 31 * s)}" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>` +
+  `<path d="M${r1(x - 13 * s)} ${r1(y - 62 * s)} L${r1(x + 15 * s)} ${r1(y - 31 * s)}" stroke="${RED}" stroke-width="4" stroke-linecap="round"/>`;
+const guava = (x, y) => `<circle cx="${x}" cy="${y}" r="7" fill="${GUAVA}" ${S2}/><path d="M${x} ${y - 7} q4 -5 8 -3" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`;
+const fruitBox = (x, y, rot = 0) =>
+  g(x, y, `<rect x="-22" y="-10" width="44" height="12" rx="4" fill="${WHITE}" ${S2}/>` + guava(-10, -12) + guava(2, -14) + guava(13, -11), { rot });
+const snack = (x, y) => `<rect x="${x - 9}" y="${y - 6}" width="18" height="12" rx="3" fill="${BUTTER}" ${S2}/><circle cx="${x - 3}" cy="${y}" r="1.3" fill="${WOOD2}"/><circle cx="${x + 3}" cy="${y - 2}" r="1.3" fill="${WOOD2}"/>`;
+const cards = (x, y) =>
+  [-14, 0, 14].map((r, i) => g(x + (i - 1) * 9, y, `<rect x="-8" y="-12" width="16" height="22" rx="2" fill="${WHITE}" ${S2}/><circle cx="0" cy="-1" r="3.5" fill="${i === 1 ? RED : SEAT}"/>`, { rot: r })).join('');
+const assemblyHall = () => {
+  let s = wall();
+  s += `<path d="M0 22 Q90 40 180 22 Q270 40 360 22" fill="none" ${S2}/>`;
+  [TAPE, MINT, SKY, BLUSH, TAPE, MINT, SKY, BLUSH].forEach((c, i) => {
+    const x = 18 + i * 44;
+    const y = 22 + Math.sin(((x % 180) / 180) * Math.PI) * 9;
+    s += `<path d="M${r1(x - 9)} ${r1(y)} L${r1(x + 9)} ${r1(y)} L${r1(x)} ${r1(y + 16)} Z" fill="${c}" ${S2}/>`;
+  });
+  s += `<path d="M0 0 H54 Q38 100 60 200 H0 Z" fill="${BLUSH}" ${S}/><path d="M20 10 Q14 100 24 196 M38 10 Q30 100 42 196" fill="none" stroke="${CHEEK}" stroke-width="2"/>`;
+  s += `<path d="M360 0 H306 Q322 100 300 200 H360 Z" fill="${BLUSH}" ${S}/><path d="M340 10 Q346 100 336 196 M322 10 Q330 100 318 196" fill="none" stroke="${CHEEK}" stroke-width="2"/>`;
+  return s + floor('#f3e2b8');
+};
+const street = () =>
+  `<rect width="360" height="260" fill="#e9f0fc"/>` +
+  `<path d="M262 34 q8 -12 20 -5 q10 -8 20 1 q10 1 8 10 h-52 q-4 -4 4 -6 Z" fill="${WHITE}" ${S2}/>` +
+  `<rect y="120" width="360" height="84" fill="#c9d1e3"/><path d="M0 162 h360" stroke="${WHITE}" stroke-width="4" stroke-dasharray="18 14"/>` +
+  `<rect y="204" width="360" height="56" fill="${RULE}"/><line x1="0" y1="204" x2="360" y2="204" ${S}/>`;
+const busSide = (x, y = 186) => {
+  let s = `<rect x="${x}" y="${y - 112}" width="220" height="100" rx="16" fill="${TAPE}" ${S}/>`;
+  for (const wx of [x + 14, x + 60, x + 106]) s += `<rect x="${wx}" y="${y - 100}" width="38" height="30" rx="6" fill="${SKY}" ${S2}/>`;
+  s += `<rect x="${x + 166}" y="${y - 100}" width="40" height="86" rx="5" fill="${SKY}" ${S2}/><line x1="${x + 186}" y1="${y - 100}" x2="${x + 186}" y2="${y - 14}" stroke="${INK}" stroke-width="2"/>`;
+  s += `<path d="M${x + 10} ${y - 54} h150" stroke="${INK}" stroke-width="3"/>`;
+  for (const cx of [x + 46, x + 174]) s += `<circle cx="${cx}" cy="${y - 8}" r="15" fill="${INK}"/><circle cx="${cx}" cy="${y - 8}" r="6" fill="${STEEL}"/>`;
+  return s;
+};
+const uTurn = (x, y) =>
+  `<path d="M${x} ${y + 34} V${y + 14} A18 18 0 0 0 ${x - 36} ${y + 14} V${y + 40}" fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>` +
+  `<path d="M${x - 44} ${y + 31} L${x - 36} ${y + 42} L${x - 28} ${y + 31}" fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+
 const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="260" viewBox="0 0 360 260" fill="none">${body}</svg>`;
 
 /* A panel: parts (SVG strings), says (speech bubbles), words (loose hand-lettered words), caption. */
@@ -307,6 +367,16 @@ const STU_J = { hair: 'bob', hc: HAIR2, shirt: SKY, skin: SKINS[3] };
 const P1 = { hair: 'bob', shirt: BLUSH, skin: SKINS[2] };
 const P2 = { hair: 'short', shirt: MINT, skin: SKINS[3] };
 const P3 = { hair: 'puffs', shirt: SKY, skin: SKINS[0] };
+// The real incidents (Students N–T) and the adults in them
+const THERAPIST = { hair: 'pony', shirt: BLUSH, skin: SKINS[2] };
+const MAIN_T = { hair: 'short', shirt: SKY, skin: SKINS[3], pants: PANTS };
+const BUS_DIDI = { hair: 'bun', hc: HAIR2, shirt: TAPE, skin: SKINS[1], pants: PANTS };
+const STU_N = { hair: 'puffs', shirt: TAPE, skin: SKINS[2], s: 0.9 };
+const STU_P = { hair: 'pony', hc: HAIR2, shirt: MINT, skin: SKINS[0], s: 0.9 };
+const STU_Q = { hair: 'short', shirt: BLUSH, skin: SKINS[3] };
+const STU_R = { hair: 'short', hc: HAIR2, shirt: SKY, skin: SKINS[2], s: 0.95 };
+const STU_S = { hair: 'bun', shirt: BUTTER, skin: SKINS[1], s: 0.9 };
+const STU_T = { hair: 'bob', shirt: TAPE, skin: SKINS[3], s: 0.9 };
 
 const INCIDENTS = [
   {
@@ -430,6 +500,78 @@ const INCIDENTS = [
         'Stands in the aisle, kicks a seat and shouts at the driver.', [say('You’re not my boss!', 20, 22, 170, 160, 110, true)]),
       panel([bus([16, 240]), adult(110, 210, { ...AIDE2, arms: 'out', mood: 'calm' }), kid(230, 216, { ...STU_J, arms: 'folded', mood: 'cross' }), clockBadge(318, 60)],
         'A monitor talks with them for 15 minutes. The bus leaves late.', [say('Let’s talk it through.', 22, 18, 178, 104, 62)], [word('15 min', 296, 86, 16)]),
+    ],
+  },
+  {
+    id: 'abc-201', name: 'Incident — Off the trampoline', kicker: 'Observation record · Therapy room', title: 'Off the trampoline',
+    fn: 'Tangible · more trampoline time', tile: MINT, note: 'one easy “yes” ended the standoff',
+    panels: [
+      panel([therapyRoom(), kid(36, 230, { ...P1, pose: 'floor', s: 0.72, mood: 'calm' }), kid(80, 230, { ...P3, pose: 'floor', s: 0.72, mood: 'calm' }), trampoline(110, 140), kid(180, 176, { ...STU_N, arms: 'up', mood: 'happy' }), adult(304, 214, { ...THERAPIST, arms: 'point', flip: true, mood: 'kind' }), clockBadge(40, 40)],
+        'Trampoline time is up. The therapist asks the child to come off.', [say('Time’s up! Off you come.', 96, 14, 200, 290, 72)]),
+      panel([therapyRoom(), trampoline(110, 140), kid(180, 170, { ...STU_N, arms: 'up', mood: 'laugh' }), speed(150, 92), adult(304, 214, { ...THERAPIST, arms: 'out', flip: true, mood: 'unsure' })],
+        'Keeps bouncing and stays on after the time is up.', [], [word('boing! boing!', 128, 34, 20)]),
+      panel([therapyRoom(), trampoline(16, 130), kid(170, 214, { ...STU_N, arms: 'reach', mood: 'happy' }), idCard(212, 150, 8), adult(290, 222, { ...THERAPIST, pose: 'crouch', arms: 'reach', flip: true, mood: 'happy' })],
+        'She drops her ID card on it and asks for it back. The child fetches it and steps off.', [say('Can you get my card?', 150, 16, 180, 282, 86)]),
+    ],
+  },
+  {
+    id: 'abc-202', name: 'Incident — Seatbelt on the bus', kicker: 'Observation record · School bus', title: 'Seatbelt on the bus',
+    fn: 'Multiple · moving about, avoiding the belt', tile: SKY, note: 'a safe seat, and a reason to stay in it',
+    panels: [
+      panel([bus([16, 240]), kid(296, 200, { ...STU_P, pose: 'chair', mood: 'unsure' }), adult(176, 208, { ...BUS_DIDI, arms: 'point', mood: 'kind' })],
+        'On the morning bus, the attendant asks her to stay seated with her belt on.', [say('Stay seated, belt on!', 16, 14, 180, 166, 70)]),
+      panel([bus([16, 240]), adult(90, 208, { ...BUS_DIDI, arms: 'out', mood: 'worried' }), kid(210, 216, { ...STU_P, arms: 'up', mood: 'laugh' }), speed(176, 150)],
+        'Gets up from her seat and won’t keep the seatbelt on.', [say('Please sit down!', 20, 16, 140, 86, 72)]),
+      panel([bus([16, 240]), teddy(72, 172), kid(296, 200, { ...STU_P, pose: 'chair', mood: 'happy' }), seatbelt(296, 200, 0.9), drops(300, 216)],
+        'The belt locks from behind. Sitting well earns her teddy on the ride home.', [], [word('click!', 316, 92, 18), word('for later', 36, 116, 16, false)]),
+    ],
+  },
+  {
+    id: 'abc-203', name: 'Incident — Covering his ears', kicker: 'Observation record · Therapy room', title: 'Covering his ears',
+    fn: 'Escape · stepping out of the session', tile: SKY, note: 'a favourite game rebuilt the bond',
+    panels: [
+      panel([therapyRoom(), adult(104, 222, { ...MAIN_T, pose: 'crouch', arms: 'reach', mood: 'kind' }), chair(254, 214), kid(254, 214, { ...STU_Q, pose: 'chair', mood: 'unsure' }), desk(196, 116, 168), book(226, 160, 0, SKY)],
+        'In a therapy session, his main therapist gives him instructions.', [say('Next one, let’s go!', 24, 16, 164, 108, 98)]),
+      panel([therapyRoom(), adult(104, 222, { ...MAIN_T, pose: 'crouch', arms: 'down', mood: 'unsure' }), chair(254, 214), kid(230, 214, { ...STU_Q, arms: 'ears', mood: 'sulk' }), desk(196, 116, 168), burst(230, 112, 26, 5, -160, -20)],
+        'Suddenly covers his ears, shuts his eyes and stops following.'),
+      panel([therapyRoom(), adult(64, 214, { ...THERAPIST, arms: 'out', mood: 'happy' }), adult(140, 214, { ...AIDE2, mood: 'laugh' }), chair(276, 214), kid(276, 214, { ...STU_Q, pose: 'chair', arms: 'reach', mood: 'happy' }), desk(176, 140, 168), cards(240, 156)],
+        'Two therapists chat about his favourite game. He joins in and asks to play.', [say('Can I play?', 238, 30, 110, 280, 112)]),
+    ],
+  },
+  {
+    id: 'abc-204', name: 'Incident — Not getting off', kicker: 'Observation record · School bus', title: 'Not getting off',
+    fn: 'Escape · a hard transition', tile: SKY, note: 'he needed time, not pressure',
+    panels: [
+      panel([bus([16, 240]), kid(72, 200, { ...STU_R, pose: 'chair', mood: 'calm' }), adult(210, 208, { ...BUS_DIDI, arms: 'point', mood: 'kind' })],
+        'The bus reaches his stop. The attendant tells him to get off.', [say('Your stop! Off you get.', 120, 14, 200, 212, 70)]),
+      panel([bus([16, 240]), kid(72, 200, { ...STU_R, pose: 'chair', arms: 'folded', mood: 'cross' }), adult(210, 208, { ...BUS_DIDI, arms: 'out', mood: 'unsure' })],
+        'Folds his arms and refuses to get off at his stop.', [], [word('No.', 112, 70, 24)]),
+      panel([street(), busSide(14), uTurn(330, 56), adult(198, 186, { ...BUS_DIDI, s: 0.72, mood: 'happy' }), kid(296, 236, { ...STU_R, arms: 'up', mood: 'happy' }), backpack(262, 232)],
+        'No push: the bus turns round, and on the way back he gets off calmly.', [], [word('Bye!', 300, 92, 20, false)]),
+    ],
+  },
+  {
+    id: 'abc-205', name: 'Incident — Assembly practice', kicker: 'Observation record · Assembly', title: '“I am tired”',
+    fn: 'Escape · avoids the practice', tile: SKY, note: 'a choice turned no into yes',
+    panels: [
+      panel([assemblyHall(), kid(170, 206, { ...P1, s: 0.8, arms: 'up', mood: 'happy' }), kid(220, 206, { ...P2, s: 0.8, arms: 'up', mood: 'laugh' }), adult(96, 214, { ...TEACHER, arms: 'point', mood: 'kind' }), kid(290, 222, { ...STU_S, mood: 'unsure' })],
+        'The special educator asks her to join the assembly practice.', [say('Come and join practice!', 64, 14, 200, 104, 70)]),
+      panel([assemblyHall(), kid(150, 206, { ...P1, s: 0.8, arms: 'up', mood: 'happy' }), kid(200, 206, { ...P2, s: 0.8, arms: 'up', mood: 'laugh' }), kid(280, 236, { ...STU_S, pose: 'floor', arms: 'folded', mood: 'sulk' })],
+        'Refuses to join and sits down.', [say('I am tired.', 210, 62, 110, 278, 152, true)]),
+      panel([assemblyHall(), kid(110, 222, { ...STU_S, arms: 'up', mood: 'happy' }), adult(190, 226, { ...THERAPIST, pose: 'crouch', arms: 'reach', flip: true, mood: 'happy' }), kid(290, 222, { ...P3, s: 0.9, arms: 'up', mood: 'laugh' })],
+        'A hug and a choice of partner. She picks a friend and joins the dance.', [say('Who do you want to dance with?', 40, 14, 280, 190, 96)]),
+    ],
+  },
+  {
+    id: 'abc-206', name: 'Incident — Fruit at snack time', kicker: 'Observation record · Snack time', title: 'Fruit at snack time',
+    fn: 'Escape · avoids the fruit', tile: SKY, note: 'first a favourite, then the fruit',
+    panels: [
+      panel([cafeteria(), kid(90, 196, { ...P1, mood: 'happy' }), kid(186, 196, { ...STU_T, mood: 'unsure' }), adult(302, 210, { ...THERAPIST, arms: 'point', flip: true, mood: 'kind' }), desk(30, 300, 160), snack(90, 154), fruitBox(186, 158)],
+        'Snack time. Her snack is fruit, which she doesn’t like.', [say('Time to eat your snack!', 96, 14, 200, 296, 74)]),
+      panel([cafeteria(), kid(90, 196, { ...P1, mood: 'surprised' }), kid(186, 196, { ...STU_T, arms: 'folded', mood: 'cross' }), desk(30, 300, 160), snack(90, 154), fruitBox(236, 158, 10)],
+        'Folds her arms and refuses to eat.', [say('I will not eat.', 180, 40, 140, 196, 112, true)]),
+      panel([cafeteria(), kid(64, 214, { ...P1, arms: 'hold', mood: 'happy' }), snack(64, 176), kid(168, 214, { ...STU_T, arms: 'hold', mood: 'happy' }), guava(168, 178), adult(282, 222, { ...THERAPIST, pose: 'crouch', arms: 'reach', flip: true, mood: 'happy' })],
+        'A bite of a friend’s snack first, then the guava. She eats it.', [say('Good job!', 236, 20, 100, 276, 98)], [word('munch', 146, 70, 17)]),
     ],
   },
 ];

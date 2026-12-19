@@ -524,5 +524,300 @@ export const INCIDENT_STORIES: Record<string, IncidentStory> = {
         ]
       }
     ]
+  },
+  "abc-201": {
+    "title": "Off the trampoline",
+    "panels": [
+      {
+        "file": "incidents/abc-201-a.svg",
+        "caption": "Trampoline time is up. The therapist asks the child to come off.",
+        "says": [
+          {
+            "text": "Time’s up! Off you come.",
+            "x": 96,
+            "y": 14,
+            "w": 200,
+            "red": false
+          }
+        ],
+        "words": []
+      },
+      {
+        "file": "incidents/abc-201-b.svg",
+        "caption": "Keeps bouncing and stays on after the time is up.",
+        "says": [],
+        "words": [
+          {
+            "text": "boing! boing!",
+            "x": 128,
+            "y": 34,
+            "size": 20,
+            "red": true,
+            "rot": 0
+          }
+        ]
+      },
+      {
+        "file": "incidents/abc-201-c.svg",
+        "caption": "She drops her ID card on it and asks for it back. The child fetches it and steps off.",
+        "says": [
+          {
+            "text": "Can you get my card?",
+            "x": 150,
+            "y": 16,
+            "w": 180,
+            "red": false
+          }
+        ],
+        "words": []
+      }
+    ]
+  },
+  "abc-202": {
+    "title": "Seatbelt on the bus",
+    "panels": [
+      {
+        "file": "incidents/abc-202-a.svg",
+        "caption": "On the morning bus, the attendant asks her to stay seated with her belt on.",
+        "says": [
+          {
+            "text": "Stay seated, belt on!",
+            "x": 16,
+            "y": 14,
+            "w": 180,
+            "red": false
+          }
+        ],
+        "words": []
+      },
+      {
+        "file": "incidents/abc-202-b.svg",
+        "caption": "Gets up from her seat and won’t keep the seatbelt on.",
+        "says": [
+          {
+            "text": "Please sit down!",
+            "x": 20,
+            "y": 16,
+            "w": 140,
+            "red": false
+          }
+        ],
+        "words": []
+      },
+      {
+        "file": "incidents/abc-202-c.svg",
+        "caption": "The belt locks from behind. Sitting well earns her teddy on the ride home.",
+        "says": [],
+        "words": [
+          {
+            "text": "click!",
+            "x": 316,
+            "y": 92,
+            "size": 18,
+            "red": true,
+            "rot": 0
+          },
+          {
+            "text": "for later",
+            "x": 36,
+            "y": 116,
+            "size": 16,
+            "red": false,
+            "rot": 0
+          }
+        ]
+      }
+    ]
+  },
+  "abc-203": {
+    "title": "Covering his ears",
+    "panels": [
+      {
+        "file": "incidents/abc-203-a.svg",
+        "caption": "In a therapy session, his main therapist gives him instructions.",
+        "says": [
+          {
+            "text": "Next one, let’s go!",
+            "x": 24,
+            "y": 16,
+            "w": 164,
+            "red": false
+          }
+        ],
+        "words": []
+      },
+      {
+        "file": "incidents/abc-203-b.svg",
+        "caption": "Suddenly covers his ears, shuts his eyes and stops following.",
+        "says": [],
+        "words": []
+      },
+      {
+        "file": "incidents/abc-203-c.svg",
+        "caption": "Two therapists chat about his favourite game. He joins in and asks to play.",
+        "says": [
+          {
+            "text": "Can I play?",
+            "x": 238,
+            "y": 30,
+            "w": 110,
+            "red": false
+          }
+        ],
+        "words": []
+      }
+    ]
+  },
+  "abc-204": {
+    "title": "Not getting off",
+    "panels": [
+      {
+        "file": "incidents/abc-204-a.svg",
+        "caption": "The bus reaches his stop. The attendant tells him to get off.",
+        "says": [
+          {
+            "text": "Your stop! Off you get.",
+            "x": 120,
+            "y": 14,
+            "w": 200,
+            "red": false
+          }
+        ],
+        "words": []
+      },
+      {
+        "file": "incidents/abc-204-b.svg",
+        "caption": "Folds his arms and refuses to get off at his stop.",
+        "says": [],
+        "words": [
+          {
+            "text": "No.",
+            "x": 112,
+            "y": 70,
+            "size": 24,
+            "red": true,
+            "rot": 0
+          }
+        ]
+      },
+      {
+        "file": "incidents/abc-204-c.svg",
+        "caption": "No push: the bus turns round, and on the way back he gets off calmly.",
+        "says": [],
+        "words": [
+          {
+            "text": "Bye!",
+            "x": 300,
+            "y": 92,
+            "size": 20,
+            "red": false,
+            "rot": 0
+          }
+        ]
+      }
+    ]
+  },
+  "abc-205": {
+    "title": "“I am tired”",
+    "panels": [
+      {
+        "file": "incidents/abc-205-a.svg",
+        "caption": "The special educator asks her to join the assembly practice.",
+        "says": [
+          {
+            "text": "Come and join practice!",
+            "x": 64,
+            "y": 14,
+            "w": 200,
+            "red": false
+          }
+        ],
+        "words": []
+      },
+      {
+        "file": "incidents/abc-205-b.svg",
+        "caption": "Refuses to join and sits down.",
+        "says": [
+          {
+            "text": "I am tired.",
+            "x": 210,
+            "y": 62,
+            "w": 110,
+            "red": true
+          }
+        ],
+        "words": []
+      },
+      {
+        "file": "incidents/abc-205-c.svg",
+        "caption": "A hug and a choice of partner. She picks a friend and joins the dance.",
+        "says": [
+          {
+            "text": "Who do you want to dance with?",
+            "x": 40,
+            "y": 14,
+            "w": 280,
+            "red": false
+          }
+        ],
+        "words": []
+      }
+    ]
+  },
+  "abc-206": {
+    "title": "Fruit at snack time",
+    "panels": [
+      {
+        "file": "incidents/abc-206-a.svg",
+        "caption": "Snack time. Her snack is fruit, which she doesn’t like.",
+        "says": [
+          {
+            "text": "Time to eat your snack!",
+            "x": 96,
+            "y": 14,
+            "w": 200,
+            "red": false
+          }
+        ],
+        "words": []
+      },
+      {
+        "file": "incidents/abc-206-b.svg",
+        "caption": "Folds her arms and refuses to eat.",
+        "says": [
+          {
+            "text": "I will not eat.",
+            "x": 180,
+            "y": 40,
+            "w": 140,
+            "red": true
+          }
+        ],
+        "words": []
+      },
+      {
+        "file": "incidents/abc-206-c.svg",
+        "caption": "A bite of a friend’s snack first, then the guava. She eats it.",
+        "says": [
+          {
+            "text": "Good job!",
+            "x": 236,
+            "y": 20,
+            "w": 100,
+            "red": false
+          }
+        ],
+        "words": [
+          {
+            "text": "munch",
+            "x": 146,
+            "y": 70,
+            "size": 17,
+            "red": true,
+            "rot": 0
+          }
+        ]
+      }
+    ]
   }
 };
