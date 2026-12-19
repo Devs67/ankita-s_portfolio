@@ -2,29 +2,17 @@ import { useMemo, useState } from 'react';
 import { INITIAL_ABC_LOGS } from '../data/behavioralData';
 import { INCIDENT_STORIES, StoryPanel } from '../data/incidentStories';
 import { ABCEntry, BehaviorFunction } from '../types/behavioral';
-import { calculateFunctionDistribution, generateTimeOfDayDistribution } from '../utils/behavioralAnalysis';
+import { calculateFunctionDistribution } from '../utils/behavioralAnalysis';
 import { CircledLetter, SubHeading, splitTimestamp } from '../components/ui';
 import { Icon } from '../components/art';
-import { EvidenceIntro, FUNCTION_LOOK, FunctionBadge, IntensityMeter, Note, SettingBadge } from '../components/evidence';
+import { EvidenceIntro, FUNCTION_LOOK, FunctionBadge, IntensityMeter, SettingBadge } from '../components/evidence';
 import { EvidenceBack } from './EvidenceBack';
-
-const FN_FILL: Record<BehaviorFunction, string> = {
-  'Escape/Avoidance': 'var(--color-sky)',
-  Attention: 'var(--color-butter)',
-  'Access to Tangible': 'var(--color-mint)',
-  'Automatic/Sensory': 'var(--color-blush)',
-  'Multiple / Combined': 'var(--color-wash)',
-};
-
-const SLOT_SHORT = ['Arrival', 'Lessons', 'Lunch & recess', 'Afternoon', 'Home time'];
 
 export function ObservationsPage() {
   const [fn, setFn] = useState<BehaviorFunction | 'all'>('all');
 
   const distribution = useMemo(() => calculateFunctionDistribution(INITIAL_ABC_LOGS).filter((d) => d.count > 0), []);
-  const timeOfDay = useMemo(() => generateTimeOfDayDistribution(INITIAL_ABC_LOGS), []);
   const top = distribution.reduce((a, b) => (b.count > a.count ? b : a));
-  const peak = timeOfDay.reduce((a, b) => (b.count > a.count ? b : a));
   const records = fn === 'all' ? INITIAL_ABC_LOGS : INITIAL_ABC_LOGS.filter((l) => l.perceivedFunction === fn);
 
   return (
@@ -56,7 +44,7 @@ export function ObservationsPage() {
             All {INITIAL_ABC_LOGS.length}
           </button>
         </div>
-        <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
           {distribution.map((d) => {
             const look = FUNCTION_LOOK[d.functionName];
             const active = fn === d.functionName;
@@ -90,20 +78,6 @@ export function ObservationsPage() {
         </div>
       </section>
 
-      {/* When it happens: the school day as a timeline */}
-      <section aria-labelledby="day-title" className="border-t border-rule py-10">
-        <SubHeading>
-          <span id="day-title">When it happens</span>
-        </SubHeading>
-        <div className="mt-4 rounded-2xl bg-white/80 p-4 ring-1 ring-rule sm:p-6">
-          <DayStrip logs={INITIAL_ABC_LOGS} peakIndex={timeOfDay.indexOf(peak)} />
-          <Note className="mt-2">
-            ↑ busiest stretch: {SLOT_SHORT[timeOfDay.indexOf(peak)].toLowerCase()} ({peak.timeRange.replace(' - ', '–')}) — {peak.count} of{' '}
-            {INITIAL_ABC_LOGS.length} incidents
-          </Note>
-        </div>
-      </section>
-
       {/* The records themselves */}
       <section aria-labelledby="rec-title" className="border-t border-rule pt-10 pb-16">
         <div className="flex items-baseline justify-between gap-4">
@@ -121,67 +95,6 @@ export function ObservationsPage() {
         </div>
       </section>
     </>
-  );
-}
-
-/** 08:00–16:00 with each incident placed at its time, coloured by what it was for. */
-function DayStrip({ logs, peakIndex }: { logs: ABCEntry[]; peakIndex: number }) {
-  const W = 640;
-  const x0 = 16;
-  const x1 = W - 16;
-  const xAt = (hours: number) => x0 + ((hours - 8) / 8) * (x1 - x0);
-  const bounds = [8, 9.5, 11.5, 13, 14.5, 16];
-  const placed = logs
-    .map((l) => {
-      const [h, m] = splitTimestamp(l.timestamp).time.split(':').map(Number);
-      return { log: l, x: xAt(h + m / 60) };
-    })
-    .sort((a, b) => a.x - b.x);
-  // Stack incidents that sit close together so none hide another
-  const rows: number[] = [];
-  const dots = placed.map((p) => {
-    let row = 0;
-    while (rows[row] !== undefined && p.x - rows[row] < 20) row++;
-    rows[row] = p.x;
-    return { ...p, y: 64 - row * 20 };
-  });
-
-  return (
-    <svg viewBox={`0 0 ${W} 120`} role="img" aria-label="Incidents placed across the school day from 8am to 4pm" className="h-auto w-full">
-      {bounds.slice(0, -1).map((b, i) => (
-        <g key={b}>
-          <rect
-            x={xAt(b)}
-            y="8"
-            width={xAt(bounds[i + 1]) - xAt(b) - 2}
-            height="76"
-            rx="8"
-            fill={i === peakIndex ? 'var(--color-butter)' : 'var(--color-wash)'}
-            opacity={i === peakIndex ? 0.7 : 0.6}
-          />
-          <text x={(xAt(b) + xAt(bounds[i + 1])) / 2} y="112" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="12" fill="var(--color-graphite)">
-            {SLOT_SHORT[i]}
-          </text>
-        </g>
-      ))}
-      <line x1={x0} x2={x1} y1="84" y2="84" stroke="var(--color-ink)" strokeWidth="2" strokeLinecap="round" />
-      {[8, 10, 12, 14, 16].map((h) => (
-        <text key={h} x={xAt(h)} y="97" textAnchor={h === 8 ? 'start' : h === 16 ? 'end' : 'middle'} fontFamily="var(--font-mono)" fontSize="10" fill="var(--color-graphite)">
-          {h > 12 ? h - 12 : h}
-          {h >= 12 ? 'pm' : 'am'}
-        </text>
-      ))}
-      {dots.map(({ log, x, y }) => {
-        const { time } = splitTimestamp(log.timestamp);
-        return (
-          <circle key={log.id} cx={x} cy={y} r="8.5" fill={FN_FILL[log.perceivedFunction]} stroke="var(--color-ink)" strokeWidth="2">
-            <title>
-              {`${time} · ${FUNCTION_LOOK[log.perceivedFunction].short} · ${log.intensity}`}
-            </title>
-          </circle>
-        );
-      })}
-    </svg>
   );
 }
 
