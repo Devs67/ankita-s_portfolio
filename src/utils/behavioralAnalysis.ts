@@ -75,8 +75,9 @@ export function calculateProgrammeBreakdown(logs: ABCEntry[]): Record<IBProgramm
   };
 
   logs.forEach(log => {
-    if (breakdown[log.programme] !== undefined) {
-      breakdown[log.programme]++;
+    // Records from outside an IB programme ('School', 'ABA centre') are not counted here
+    if (log.programme in breakdown) {
+      breakdown[log.programme as IBProgramme]++;
     }
   });
 

@@ -20,6 +20,8 @@ export const SETTING_LOOK: Record<SettingEnvironment, { icon: IconName; short: s
   'Exam & Assessment Hall': { icon: 'clipboard', short: 'Exam hall' },
   'Library & Quiet Study': { icon: 'book', short: 'Library' },
   'School Bus & Transitions': { icon: 'bus', short: 'Transitions' },
+  'Therapy Room': { icon: 'blocks', short: 'Therapy room' },
+  'Assembly & Events': { icon: 'mic', short: 'Assembly' },
 };
 
 export function FunctionBadge({ fn }: { fn: BehaviorFunction }) {

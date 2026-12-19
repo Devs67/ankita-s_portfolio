@@ -17,13 +17,15 @@ export type SettingEnvironment =
   | 'Outdoor Recess & Sports Field' 
   | 'Exam & Assessment Hall' 
   | 'Library & Quiet Study' 
-  | 'School Bus & Transitions';
+  | 'School Bus & Transitions'
+  | 'Therapy Room'
+  | 'Assembly & Events';
 
 export interface ABCEntry {
   id: string;
   timestamp: string; // ISO or date string e.g. "2026-10-14 10:15"
   studentCode: string; // e.g. "Student L (Grade 5)"
-  programme: IBProgramme;
+  programme: IBProgramme | 'School' | 'ABA centre'; // 'School' / 'ABA centre' when the IB programme isn't recorded
   setting: SettingEnvironment;
   settingEvents?: string; // e.g. "Transition after weekend; fluorescent light flickering; skipped breakfast"
   antecedent: string; // Discriminative Stimulus (SD) or presentation of a demand
