@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { INITIAL_ABC_LOGS } from '../data/behavioralData';
 import { INCIDENT_STORIES, StoryPanel } from '../data/incidentStories';
+import { incidentVideo } from '../data/incidentVideos';
 import { ABCEntry, BehaviorFunction } from '../types/behavioral';
 import { calculateFunctionDistribution } from '../utils/behavioralAnalysis';
 import { CircledLetter, SubHeading, splitTimestamp } from '../components/ui';
@@ -142,6 +143,7 @@ function RecordCard({ log }: { log: ABCEntry }) {
   const { time } = splitTimestamp(log.timestamp);
   const student = log.studentCode.replace(/\s*\(.*\)/, '');
   const story = INCIDENT_STORIES[log.id];
+  const video = incidentVideo(log.id);
 
   return (
     <article className="rounded-2xl bg-white/85 p-5 ring-1 ring-rule sm:p-6">
@@ -191,6 +193,15 @@ function RecordCard({ log }: { log: ABCEntry }) {
           );
         })}
       </ol>
+
+      {video && (
+        <figure className="mt-5 overflow-hidden rounded-xl bg-wash/60 ring-1 ring-rule">
+          <video src={video.src} controls playsInline preload="metadata" className="aspect-video w-full bg-ink" />
+          <figcaption className="flex items-center gap-2 p-3.5 font-mono text-xs">
+            <span aria-hidden="true" className="text-margin">▶</span> Watch the story: {video.title}
+          </figcaption>
+        </figure>
+      )}
 
       {open && (
         <dl className="mt-5 grid gap-4 text-[0.9375rem] sm:grid-cols-2">
