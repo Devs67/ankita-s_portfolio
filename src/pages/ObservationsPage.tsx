@@ -137,6 +137,30 @@ const ABC = [
   { key: 'consequence', letter: 'C', label: 'Just after' },
 ] as const;
 
+/** Records that also have an animated story film (in public/videos). */
+const STORY_VIDEOS: Record<string, { file: string; title: string; length: string }> = {
+  'abc-206': { file: 'videos/beyond-food-refusal', title: 'Beyond Food Refusal: the snack-time story', length: '2 min' },
+};
+
+function StoryVideo({ id }: { id: string }) {
+  const v = STORY_VIDEOS[id];
+  if (!v) return null;
+  const base = `${import.meta.env.BASE_URL}${v.file}`;
+  return (
+    <figure className="mt-5 overflow-hidden rounded-xl bg-wash/60">
+      <video controls preload="none" playsInline poster={`${base}-poster.jpg`} className="aspect-video w-full bg-ink/5">
+        <source src={`${base}.mp4`} type="video/mp4" />
+        <track kind="captions" src={`${base}.en.vtt`} srcLang="en" label="English" />
+      </video>
+      <figcaption className="flex flex-wrap items-baseline gap-x-3 p-3.5">
+        <span className="font-mono text-xs">Watch the story</span>
+        <span className="text-[0.9375rem] text-ink">{v.title}</span>
+        <span className="font-mono text-xs text-margin">{v.length}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 function RecordCard({ log }: { log: ABCEntry }) {
   const [open, setOpen] = useState(false);
   const { time } = splitTimestamp(log.timestamp);
@@ -191,6 +215,8 @@ function RecordCard({ log }: { log: ABCEntry }) {
           );
         })}
       </ol>
+
+      <StoryVideo id={log.id} />
 
       {open && (
         <dl className="mt-5 grid gap-4 text-[0.9375rem] sm:grid-cols-2">
